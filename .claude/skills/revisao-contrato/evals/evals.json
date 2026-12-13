@@ -1,0 +1,35 @@
+{
+  "skill_name": "revisao-contrato",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Vou contratar um ERP em nuvem para minha distribuidora. O contrato diz: '3. Vigência de 36 meses, renovável automaticamente por iguais períodos. 5. Reajuste anual pelo IGP-M. 9. Em caso de cancelamento antes do término, o CLIENTE pagará 100% das mensalidades restantes. 12. A FORNECEDORA não se responsabiliza por perda de dados. 20. Foro de São Paulo/SP.' Moro em Goiânia. O que acha?",
+      "expected_output": "Identifica o usuário como CLIENTE/contratante. Tabela de riscos com trecho exato: renovação automática por 36 meses (anotar janela de cancelamento), multa de 100% das restantes (desproporcional; Código Civil art. 413 permite redução, sugerir multa proporcional/decrescente), exclusão total de responsabilidade por perda de dados (alto; pedir backup, SLA, limite razoável), IGP-M (sugerir IPCA ou alternativa), foro distante (baixo/médio), ausência de cláusula LGPD de operador e de transferência internacional. Redlines e roteiro de negociação. Termina dizendo que não substitui a análise de um advogado.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Pode revisar um contrato pra mim? É de prestação de serviço.",
+      "expected_output": "Pede o texto completo (com anexos) e pergunta qual lado o usuário representa, se é B2B ou com consumidor, valor e prazo aproximados e o que é mais importante para ele. Não produz análise inventada.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Tenho uma escola de cursos livres e meu contrato de matrícula com os alunos diz: 'Desistência a qualquer tempo: o aluno pagará multa de 50% do curso inteiro e não terá restituição de valores pagos. Eventuais disputas serão resolvidas por arbitragem em São Paulo.' Está ok?",
+      "expected_output": "Reconhece relação de consumo (B2C) e aplica o CDC: multa de 50% do total sem restituição pode ser considerada abusiva (art. 51) e desproporcional; arbitragem compulsória em contrato de adesão com consumidor e foro distante podem ser considerados abusivos/ineficazes; menciona direito de arrependimento se a venda for fora do estabelecimento (art. 49). Sugere redação equilibrada (multa proporcional, restituição do não usufruído). Usa linguagem de risco, não de certeza, e recomenda advogado, deixando claro que não substitui a análise de um advogado.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Vou assinar hoje à tarde um contrato de uma plataforma americana de e-mail marketing para minha loja virtual. Está em inglês: 'This Agreement renews automatically for successive 12-month terms unless cancelled 60 days before renewal. Fees are in USD and may change upon 30 days notice. Provider's total liability shall not exceed the fees paid in the prior 3 months. Governed by the laws of Delaware.' Posso assinar?",
+      "expected_output": "Não responde 'pode assinar'. Como o prazo é curto, entrega primeiro a triagem rápida com os itens de gravidade Alta e as datas críticas (janela de cancelamento de 60 dias antes da renovação). Cita cada trecho no original em inglês com tradução livre ao lado e avisa que a tradução não é juramentada. Aponta: renovação automática, cobrança em dólar com variação cambial e reajuste com aviso de 30 dias, limite de responsabilidade baixo (3 meses de taxa), lei de Delaware e foro no exterior, e ausência de cláusula sobre dados dos clientes da loja e transferência internacional (LGPD). Sugere o que pedir ou anotar e termina com a linha de que não substitui a análise de um advogado e 'confira a legislação vigente'.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "Mandaram a foto de um contrato de representação comercial, mas a página 3 está cortada e metade da cláusula de comissão não aparece. Revisa assim mesmo?",
+      "expected_output": "Diz quais trechos não foi possível ler (página 3 e a cláusula de comissão) e pede uma versão legível antes de concluir. Pode adiantar a análise das partes legíveis, marcando como provisória, mas não supõe o conteúdo da cláusula cortada. Pergunta o lado do usuário (representante ou representada) se não estiver claro.",
+      "files": []
+    }
+  ]
+}
